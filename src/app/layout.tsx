@@ -1,8 +1,15 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
+export const viewport: Viewport = {
+  themeColor: "#FF6A00",
+  width: "device-width",
+  initialScale: 1,
+};
+
 export const metadata: Metadata = {
-  title: "Terremotos Peças e Acessórios | Porto de Sauipe — Orçamento pelo WhatsApp",
+  title:
+    "Terremotos Peças e Acessórios | Porto de Sauipe — Orçamento pelo WhatsApp",
   description:
     "Estoque completo de peças para Honda, Yamaha, Suzuki e mais. Nota 5,0 no Google. Orçamento grátis pelo WhatsApp 24h. Porto de Sauipe, Entre Rios e região.",
   keywords: [
@@ -12,6 +19,16 @@ export const metadata: Metadata = {
     "moto peças litoral norte bahia",
     "peças honda yamaha suzuki",
   ],
+  manifest: "/manifest.json",
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "48x48" },
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+    ],
+    apple: [
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+    ],
+  },
   openGraph: {
     title: "Terremotos Peças e Acessórios | Porto de Sauipe",
     description:
@@ -20,11 +37,19 @@ export const metadata: Metadata = {
     siteName: "Terremotos Peças e Acessórios",
     locale: "pt_BR",
     type: "website",
+    images: [
+      {
+        url: "/logo-terremotos.png",
+        width: 630,
+        height: 630,
+        alt: "Terremotos Peças e Acessórios",
+      },
+    ],
   },
-  icons: {
-    shortcut: "/logo-terremotos.png",
-    apple: "/logo-terremotos.png",
-    ms: "/logo-terremotos.png",
+  appleWebApp: {
+    capable: true,
+    title: "Terremotos",
+    statusBarStyle: "black-translucent",
   },
 };
 
@@ -46,12 +71,6 @@ export default function RootLayout({
           href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap"
           rel="stylesheet"
         />
-        {/* Favicon e ícones para PWA */}
-        <link rel="icon" href="/logo-terremotos.png" type="image/png">
-        <link rel="apple-touch-icon" href="/logo-terremotos.png">
-        <link rel="manifest" href="/site.webmanifest">
-        <meta name="msapplication-TileImage" content="/logo-terremotos.png">
-        <meta name="msapplication-TileColor" content="#FF6A00">
       </head>
       <body className="font-[Inter]">{children}</body>
     </html>
