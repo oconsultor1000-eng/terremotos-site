@@ -9,10 +9,12 @@ import FAQ from "@/components/FAQ";
 import CTAFinal from "@/components/CTAFinal";
 import Footer from "@/components/Footer";
 import BotaoWhatsAppFlutuante from "@/components/BotaoWhatsAppFlutuante";
+import SplashScreen from "@/components/SplashScreen";
 
 export default function Home() {
   return (
     <>
+      <SplashScreen />
       <Header />
       <main>
         <Hero />
