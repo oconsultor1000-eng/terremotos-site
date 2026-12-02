@@ -4,26 +4,27 @@ export default function Hero() {
   return (
     <section
       id="inicio"
-      className="relative min-h-screen flex items-center justify-center px-4 md:px-8 pt-40 md:pt:44 pb-16 md:pb:24"
+      className="relative min-h-screen flex items-center justify-center px-4 md:px-8 pt-48 sm:pt-52 md:pt-56 pb-16 md:pb:24"
     >
       <div className="absolute inset-0 bg-gradient-to-br from-[#0A0A0A] via-[#0A0A0A] to-[#FF6A00]/10 pointer-events-none" />
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#FF6A00]/5 rounded-full blur-3xl pointer-events-none" />
 
       <div className="relative z-10 max-w-4xl mx-auto text-center">
+        {/* Badge nota — aparece SÓ aqui */}
         <div className="inline-flex items-center gap-2 bg-[#FF6A00]/10 border border-[#FF6A00]/30 rounded-full px-4 py-2 md:mb-8">
           <span className="text-[#FF6A00] text-xs md:text-sm font-semibold">
             ★ Nota 5,0 no Google
           </span>
         </div>
 
-        <h2 className="font-[Oswald] text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-bold text-white leading-tight md:mb-6">
+        <h2 className="font-[Oswald] text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-bold text-white leading-tight mb-4 md:mb-6">
           PEÇAS PARA{" "}
           <span className="text-[#FF6A00]">QUALQUER MOTO</span>
           <br />
           EM PORTO DE SAUIPE
         </h2>
 
-        <p className="text-base md:text-xl text-gray-300 max-w-2xl mx-auto md:mb-8 md:mb-10 leading-relaxed px-2">
+        <p className="text-base md:text-xl text-gray-300 max-w-2xl mx-auto mb-8 md:mb-10 leading-relaxed px-2">
           Estoque completo, atendimento que entende de moto de verdade e
           orçamento rápido pelo WhatsApp.{" "}
           <strong className="text-white">Respondemos em minutos.</strong>

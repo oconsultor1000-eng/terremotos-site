@@ -18,9 +18,9 @@ export default function Home() {
   return (
     <>
       <SplashScreen />
+      <BannerInstalar />
       <TopBanner />
       <Header />
-      <BannerInstalar />
       <main>
         <Hero />
         <BarraConfianca />
