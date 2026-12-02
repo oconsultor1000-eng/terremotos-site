@@ -12,10 +12,9 @@ export default function BotaoCompartilhar() {
       try {
         await navigator.share(shareData);
       } catch {
-        // Usuário cancelou o compartilhamento
+        // Usuário cancelou
       }
     } else {
-      // Fallback: copia o link
       await navigator.clipboard.writeText(window.location.href);
       alert("Link copiado!");
     }
@@ -24,12 +23,12 @@ export default function BotaoCompartilhar() {
   return (
     <button
       onClick={handleShare}
-      className="fixed bottom-6 left-5 z-[9997] w-12 h-12 bg-[#1A1A1A] hover:bg-[#252525] border border-gray-700 hover:border-[#FF6A00]/50 rounded-full flex items-center justify-center shadow-lg transition-all duration-300 group"
+      className="fixed bottom-5 left-4 z-[9997] w-10 h-12 sm:w-12 sm:h-12 bg-[#1A1A1A] hover:bg-[#252525] border border-gray-700 hover:border-[#FF6A00]/50 rounded-full flex items-center justify-center shadow-lg transition-all duration-300 group"
       aria-label="Compartilhar página"
       title="Compartilhar"
     >
       <svg
-        className="w-5 h-5 text-gray-400 group-hover:text-[#FF6A00] transition-colors"
+        className="w-4 h-4 sm:w-5 sm:h-5 text-gray-400 group-hover:text-[#FF6A00] transition-colors"
         fill="none"
         stroke="currentColor"
         viewBox="0 0 24 24"
