@@ -4,7 +4,7 @@ export default function Hero() {
   return (
     <section
       id="inicio"
-      className="relative min-h-screen flex items-center justify-center px-4 md:px-8 pt-52 md:pt-[220px] lg:pt-[240px] pb-16 md:pb-24"
+      className="relative min-h-screen flex items-center justify-center px-4 md:px-8 pt-64 md:pt-[280px] lg:pt-[320px] pb-16 md:pb-24"
     >
       <div className="absolute inset-0 bg-gradient-to-br from-[#0A0A0A] via-[#0A0A0A] to-[#FF6A00]/10 pointer-events-none" />
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#FF6A00]/5 rounded-full blur-3xl pointer-events-none" />
