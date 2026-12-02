@@ -41,7 +41,7 @@ export default function Header() {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 bg-green-600 hover:bg-green-500 text-white font-bold py-2 px-5 rounded-lg text-sm transition-all duration-300 hover:scale-105"
           >
-            📲 Orçamento
+            Orçamento
           </a>
         </nav>
 
@@ -81,7 +81,7 @@ export default function Header() {
             rel="noopener noreferrer"
             className="block text-center bg-green-600 hover:bg-green-500 text-white font-bold py-3 px-6 rounded-lg transition-all mt-2"
           >
-            📲 Pedir Orçamento
+            Pedir Orçamento
           </a>
         </nav>
       )}

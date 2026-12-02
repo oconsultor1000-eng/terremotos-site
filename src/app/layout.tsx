@@ -2,9 +2,12 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const viewport: Viewport = {
-  themeColor: "#FF6A00",
   width: "device-width",
   initialScale: 1,
+  minimumScale: 1,
+  maximumScale: 5,
+  userScalable: true,
+  themeColor: "#FF6A00",
 };
 
 export const metadata: Metadata = {
@@ -72,7 +75,7 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="font-[Inter]">{children}</body>
+      <body className="font-[Inter] overflow-x-hidden">{children}</body>
     </html>
   );
 }

@@ -10,11 +10,14 @@ import CTAFinal from "@/components/CTAFinal";
 import Footer from "@/components/Footer";
 import BotaoWhatsAppFlutuante from "@/components/BotaoWhatsAppFlutuante";
 import SplashScreen from "@/components/SplashScreen";
+import BannerInstalar from "@/components/BannerInstalar";
+import BotaoCompartilhar from "@/components/BotaoCompartilhar";
 
 export default function Home() {
   return (
     <>
       <SplashScreen />
+      <BannerInstalar />
       <Header />
       <main>
         <Hero />
@@ -28,6 +31,7 @@ export default function Home() {
       </main>
       <Footer />
       <BotaoWhatsAppFlutuante />
+      <BotaoCompartilhar />
     </>
   );
 }

@@ -1,17 +1,145 @@
+"use client";
+import { useState, useRef, useEffect, useCallback } from "react";
 import { WHATSAPP_LINK } from "@/lib/constants";
 
 export default function BotaoWhatsAppFlutuante() {
+  const [position, setPosition] = useState({ x: 0, y: 0 });
+  const [initialized, setInitialized] = useState(false);
+  const [dragging, setDragging] = useState(false);
+  const [hasMoved, setHasMoved] = useState(false);
+  const dragRef = useRef<{ startX: number; startY: number; offsetX: number; offsetY: number } | null>(null);
+  const btnRef = useRef<HTMLDivElement>(null);
+  const BTN_SIZE = 60;
+
+  // Posição inicial: canto inferior direito
+  useEffect(() => {
+    setPosition({
+      x: window.innerWidth - BTN_SIZE - 20,
+      y: window.innerHeight - BTN_SIZE - 20,
+    });
+    setInitialized(true);
+  }, []);
+
+  // Garante que o botão nunca saia da tela ao redimensionar
+  useEffect(() => {
+    const handleResize = () => {
+      setPosition((prev) => ({
+        x: Math.min(prev.x, window.innerWidth - BTN_SIZE - 8),
+        y: Math.min(prev.y, window.innerHeight - BTN_SIZE - 8),
+      }));
+    };
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
+  const clamp = useCallback(
+    (x: number, y: number) => ({
+      x: Math.max(8, Math.min(x, window.innerWidth - BTN_SIZE - 8)),
+      y: Math.max(8, Math.min(y, window.innerHeight - BTN_SIZE - 8)),
+    }),
+    []
+  );
+
+  // --- MOUSE ---
+  const onMouseDown = (e: React.MouseEvent) => {
+    e.preventDefault();
+    setHasMoved(false);
+    dragRef.current = {
+      startX: e.clientX,
+      startY: e.clientY,
+      offsetX: position.x,
+      offsetY: position.y,
+    };
+    setDragging(true);
+  };
+
+  useEffect(() => {
+    if (!dragging) return;
+
+    const onMouseMove = (e: MouseEvent) => {
+      if (!dragRef.current) return;
+      const dx = e.clientX - dragRef.current.startX;
+      const dy = e.clientY - dragRef.current.startY;
+      if (Math.abs(dx) > 3 || Math.abs(dy) > 3) setHasMoved(true);
+      setPosition(
+        clamp(dragRef.current.offsetX + dx, dragRef.current.offsetY + dy)
+      );
+    };
+
+    const onMouseUp = () => setDragging(false);
+
+    window.addEventListener("mousemove", onMouseMove);
+    window.addEventListener("mouseup", onMouseUp);
+    return () => {
+      window.removeEventListener("mousemove", onMouseMove);
+      window.removeEventListener("mouseup", onMouseUp);
+    };
+  }, [dragging, clamp]);
+
+  // --- TOUCH ---
+  const onTouchStart = (e: React.TouchEvent) => {
+    const touch = e.touches[0];
+    setHasMoved(false);
+    dragRef.current = {
+      startX: touch.clientX,
+      startY: touch.clientY,
+      offsetX: position.x,
+      offsetY: position.y,
+    };
+    setDragging(true);
+  };
+
+  useEffect(() => {
+    if (!dragging) return;
+
+    const onTouchMove = (e: TouchEvent) => {
+      if (!dragRef.current) return;
+      const touch = e.touches[0];
+      const dx = touch.clientX - dragRef.current.startX;
+      const dy = touch.clientY - dragRef.current.startY;
+      if (Math.abs(dx) > 3 || Math.abs(dy) > 3) setHasMoved(true);
+      setPosition(
+        clamp(dragRef.current.offsetX + dx, dragRef.current.offsetY + dy)
+      );
+    };
+
+    const onTouchEnd = () => setDragging(false);
+
+    window.addEventListener("touchmove", onTouchMove, { passive: false });
+    window.addEventListener("touchend", onTouchEnd);
+    return () => {
+      window.removeEventListener("touchmove", onTouchMove);
+      window.removeEventListener("touchend", onTouchEnd);
+    };
+  }, [dragging, clamp]);
+
+  const handleClick = () => {
+    if (!hasMoved) {
+      window.open(WHATSAPP_LINK, "_blank");
+    }
+  };
+
+  if (!initialized) return null;
+
   return (
-    <a
-      href={WHATSAPP_LINK}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="fixed bottom-6 right-6 z-50 bg-green-600 hover:bg-green-500 text-white w-16 h-16 rounded-full flex items-center justify-center shadow-lg shadow-green-600/30 hover:scale-110 transition-all duration-300"
-      aria-label="Abrir WhatsApp"
+    <div
+      ref={btnRef}
+      onMouseDown={onMouseDown}
+      onTouchStart={onTouchStart}
+      onClick={handleClick}
+      className="fixed z-[9998] cursor-grab active:cursor-grabbing select-none touch-none"
+      style={{
+        left: position.x,
+        top: position.y,
+        width: BTN_SIZE,
+        height: BTN_SIZE,
+      }}
     >
-      <svg className="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
-        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.0755-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
-      </svg>
-    </a>
+      <div className="w-full h-full bg-green-500 hover:bg-green-400 rounded-full flex items-center justify-center shadow-lg shadow-green-600/30 transition-colors">
+        <svg viewBox="0 0 32 32" className="w-8 h-8 fill-white">
+          <path d="M16.004 0h-.008C7.174 0 0 7.176 0 16c0 3.5 1.128 6.744 3.046 9.378L1.054 31.29l6.146-1.97C9.736 31.016 12.746 32 16.004 32 24.826 32 32 24.822 32 16S24.826 0 16.004 0zm9.35 22.606c-.392 1.106-1.942 2.024-3.186 2.292-.852.18-1.964.324-5.71-1.228-4.796-1.986-7.882-6.846-8.122-7.164-.228-.318-1.926-2.566-1.926-4.892s1.218-3.47 1.65-3.942c.394-.428 1.04-.64 1.66-.64.198 0 .376.01.536.018.432.018.648.044.934.724.356.846 1.224 2.986 1.33 3.204.108.218.216.516.066.816-.14.308-.264.498-.482.754-.218.258-.424.456-.642.734-.198.248-.422.514-.176.946.246.432 1.094 1.804 2.35 2.922 1.616 1.438 2.978 1.886 3.402 2.094.324.158.71.128.966-.148.324-.356.724-.946 1.132-1.528.29-.416.658-.468 1.014-.318.362.148 2.286 1.078 2.678 1.274.392.198.652.294.748.458.094.164.094.95-.298 2.056z" />
+        </svg>
+      </div>
+    </div>
   );
 }
