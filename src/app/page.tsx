@@ -1,3 +1,4 @@
+import TopBanner from "@/components/TopBanner";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import BarraConfianca from "@/components/BarraConfianca";
@@ -17,8 +18,9 @@ export default function Home() {
   return (
     <>
       <SplashScreen />
-      <BannerInstalar />
+      <TopBanner />
       <Header />
+      <BannerInstalar />
       <main>
         <Hero />
         <BarraConfianca />

@@ -4,7 +4,7 @@ export default function Hero() {
   return (
     <section
       id="inicio"
-      className="relative min-h-screen flex items-center justify-center py-16 md:py-24 px-4 md:px-8 pt-24 md:pt-32"
+      className="relative min-h-screen flex items-center justify-center px-4 md:px-8 pt-36 md:pt-40 pb-16 md:pb-24"
     >
       <div className="absolute inset-0 bg-gradient-to-br from-[#0A0A0A] via-[#0A0A0A] to-[#FF6A00]/10 pointer-events-none" />
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#FF6A00]/5 rounded-full blur-3xl pointer-events-none" />
@@ -14,12 +14,12 @@ export default function Hero() {
           <span className="text-[#FF6A00] text-sm font-semibold">★ Nota 5,0 no Google</span>
         </div>
 
-        <h1 className="font-[Oswald] text-4xl sm:text-5xl md:text-7xl font-bold text-white leading-tight mb-6">
+        <h2 className="font-[Oswald] text-4xl sm:text-5xl md:text-7xl font-bold text-white leading-tight mb-6">
           PEÇAS PARA{" "}
           <span className="text-[#FF6A00]">QUALQUER MOTO</span>
           <br />
           EM PORTO DE SAUIPE
-        </h1>
+        </h2>
 
         <p className="text-lg md:text-xl text-gray-300 max-w-2xl mx-auto mb-10 leading-relaxed">
           Estoque completo, atendimento que entende de moto de verdade e orçamento

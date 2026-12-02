@@ -15,16 +15,10 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <header className="fixed top-0 w-full bg-[#0A0A0A]/95 backdrop-blur-md border-b border-gray-800 z-50">
-      <div className="max-w-7xl mx-auto px-4 md:px-8 flex items-center justify-between h-16 md:h-20">
-        <a href="#inicio" className="flex-shrink-0">
-          <img
-            src="/logo-terremotos.png"
-            alt="Terremotos Peças e Acessórios"
-            className="h-10 md:h-14 w-auto"
-          />
-        </a>
-
+    <header
+      className="fixed top-16 md:top-20 left-0 w-full bg-[#111111]/95 backdrop-blur-md border-b border-gray-800/50 z-50"
+    >
+      <div className="max-w-7xl mx-auto px-4 md:px-8 flex items-center justify-between h-11 md:h-12">
         <nav className="hidden lg:flex items-center gap-6">
           {links.map((link) => (
             <a
@@ -35,22 +29,24 @@ export default function Header() {
               {link.label}
             </a>
           ))}
-          <a
-            href={WHATSAPP_LINK}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 bg-green-600 hover:bg-green-500 text-white font-bold py-2 px-5 rounded-lg text-sm transition-all duration-300 hover:scale-105"
-          >
-            Orçamento
-          </a>
         </nav>
 
+        <a
+          href={WHATSAPP_LINK}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="hidden lg:inline-flex items-center gap-2 bg-green-600 hover:bg-green-500 text-white font-bold py-1.5 px-5 rounded-lg text-sm transition-all duration-300 hover:scale-105"
+        >
+          Orçamento WhatsApp
+        </a>
+
+        {/* Mobile: hamburguer */}
         <button
-          className="lg:hidden text-gray-300 hover:text-[#FF6A00]"
+          className="lg:hidden text-gray-300 hover:text-[#FF6A00] ml-auto"
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label="Menu"
         >
-          <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             {menuOpen ? (
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
             ) : (
@@ -62,9 +58,6 @@ export default function Header() {
 
       {menuOpen && (
         <nav className="lg:hidden bg-[#1A1A1A] border-t border-gray-800 px-4 py-4 space-y-3">
-          <div className="flex justify-center pb-3 border-b border-gray-800 mb-3">
-            <img src="/logo-terremotos.png" alt="Terremotos" className="h-16 w-auto" />
-          </div>
           {links.map((link) => (
             <a
               key={link.href}
