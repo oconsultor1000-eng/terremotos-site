@@ -16,8 +16,7 @@ export default function Header() {
 
   return (
     <header
-      className="fixed top-16 md:top-20 left-0 w-full bg-[#111111]/95 backdrop-blur-md border-b border-gray-800/50 z-50"
-    >
+      className="fixed top-20 md:top-24 left-0 w-full bg-[#111111]/95 backdrop-blur-md border-b border-gray-800/50 z-50">
       <div className="max-w-7xl mx-auto px-4 md:px-8 flex items-center justify-between h-11 md:h-12">
         <nav className="hidden lg:flex items-center gap-6">
           {links.map((link) => (
