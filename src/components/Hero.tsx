@@ -11,7 +11,7 @@ export default function Hero() {
 
       <div className="relative z-10 max-w-4xl mx-auto text-center">
         <div className="inline-flex items-center gap-2 bg-[#FF6A00]/10 border border-[#FF6A00]/30 rounded-full px-4 py-2 mb-8">
-          <span className="text-[#FF6A00] text-sm font-semibold">⭐ Nota 5,0 no Google</span>
+          <span className="text-[#FF6A00] text-sm font-semibold">★ Nota 5,0 no Google</span>
         </div>
 
         <h1 className="font-[Oswald] text-4xl sm:text-5xl md:text-7xl font-bold text-white leading-tight mb-6">
@@ -34,13 +34,13 @@ export default function Hero() {
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2 bg-green-600 hover:bg-green-500 text-white font-bold py-5 px-10 rounded-lg text-xl transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-green-600/25"
           >
-            📲 PEDIR ORÇAMENTO AGORA
+            PEDIR ORÇAMENTO AGORA
           </a>
           <a
             href="#categorias"
-            className="inline-flex items-center justify-center gap-2 bg-[#FF6A00] hover:bg-[#FF8C33] text-black font-bold py-3 px-6 rounded-lg transition-all duration-300 hover:scale-105"
+            className="inline-flex items-center justify-center gap-2 bg-[#FF6A00] hover:bg-[#FF8C33] text-black font-bold py-4 px-8 rounded-lg text-lg transition-all duration-300 hover:scale-105"
           >
-            🏍️ Ver Peças
+            Ver Peças
           </a>
         </div>
 

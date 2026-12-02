@@ -1,7 +1,6 @@
 "use client";
 import { useState } from "react";
 import { WHATSAPP_LINK } from "@/lib/constants";
-import Logo from "@/public/logo-terremotos.png";
 
 const links = [
   { label: "Início", href: "#inicio" },
@@ -18,15 +17,12 @@ export default function Header() {
   return (
     <header className="fixed top-0 w-full bg-[#0A0A0A]/95 backdrop-blur-md border-b border-gray-800 z-50">
       <div className="max-w-7xl mx-auto px-4 md:px-8 flex items-center justify-between h-16 md:h-20">
-        <a href="#inicio" className="flex items-center gap-2">
+        <a href="#inicio" className="flex-shrink-0">
           <img
             src="/logo-terremotos.png"
             alt="Terremotos Peças e Acessórios"
-            className="h-12 md:h-14"
+            className="h-10 md:h-14 w-auto"
           />
-          <span className="hidden sm:block text-xs text-gray-400 leading-tight">
-            PEÇAS E<br />ACESSÓRIOS
-          </span>
         </a>
 
         <nav className="hidden lg:flex items-center gap-6">
@@ -66,6 +62,9 @@ export default function Header() {
 
       {menuOpen && (
         <nav className="lg:hidden bg-[#1A1A1A] border-t border-gray-800 px-4 py-4 space-y-3">
+          <div className="flex justify-center pb-3 border-b border-gray-800 mb-3">
+            <img src="/logo-terremotos.png" alt="Terremotos" className="h-16 w-auto" />
+          </div>
           {links.map((link) => (
             <a
               key={link.href}
