@@ -4,7 +4,7 @@ import { useState } from "react";
 const WHATSAPP = "https://wa.me/5571997130121";
 
 function msg(text: string) {
-  return `${WHATSAPP}?text=${encodeURIComponent(text)}`;
+  return WHATSAPP + "?text=" + encodeURIComponent(text);
 }
 
 interface Produto {
@@ -94,7 +94,7 @@ const categorias: Categoria[] = [
     tipo: "catalogo",
     mensagemGenerica: "Olá! Vim pelo site. Quero agendar um serviço na oficina.",
     produtos: [
-      { nome: "Revisão Geral Completa", preco: "R$ 150", mensagem: "Olá! Vim pelo site. Quero agendar uma Revisão Geral Completa (R$ 150). Minha moto é: " },
+      { nome: "Revisão Geral Completa", preco: "R$ 150", mensagem: "Olá! Vim pelo site. Quero agendar Revisão Geral Completa (R$ 150). Minha moto é: " },
       { nome: "Troca de Óleo Motor", preco: "R$ 50", mensagem: "Olá! Vim pelo site. Quero agendar Troca de Óleo (R$ 50). Minha moto é: " },
       { nome: "Troca de Óleo + Filtro", preco: "R$ 75", mensagem: "Olá! Vim pelo site. Quero agendar Troca de Óleo + Filtro (R$ 75). Minha moto é: " },
       { nome: "Troca de Relação (mão de obra)", preco: "R$ 80", mensagem: "Olá! Vim pelo site. Quero agendar Troca de Relação (R$ 80). Minha moto é: " },
@@ -166,9 +166,7 @@ function CardCategoria({ cat }: { cat: Categoria }) {
           {cat.titulo}
         </span>
         <svg
-          className="w-5 h-5 text-gray-500 transition-transform duration-300 ${
-            aberto ? "rotate-180" : ""
-          }"
+          className={`w-5 h-5 text-gray-500 transition-transform duration-300 ${aberto ? "rotate-180" : ""}`}
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
