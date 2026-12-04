@@ -2,99 +2,72 @@ import { GOOGLE_MAPS_SEARCH, INSTAGRAM_URL, WHATSAPP_LINK } from "@/lib/constant
 
 export default function SobreALoja() {
   return (
-    <section id="sobre" className="py-16 md:py-24 px-4 md:px-8 bg-[#1A1A1A]">
-      <div className="max-w-7xl mx-auto">
-        <div className="grid md:grid-cols-2 gap-10 items-center">
-          <div>
-            <h2 className="font-[Oswald] text-3xl md:text-5xl font-bold text-white mb-6">
-              QUEM É A{
-                <span className="text-[#FF6A00]">TERREMOTOS</span>
-              }
-            </h2>
-
-            <p className="text-gray-300 leading-relaxed mb-4">
-              Loja física em <strong className="text-white">Porto de Sauipe</strong>,
-              atendendo motociclistas de{
-                <strong className="text-white">
-                  Entre Rios, Subaúma e toda a região do Litoral Norte da Bahia
-                </strong>.
-              }
+    <section id="sobre" className="py-16 md:py-24 px-4 md:px-8">
+      <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-10 md:gap-16 items-center">
+        <div>
+          <h2 className="font-[Oswald] text-2xl md:text-4xl font-bold text-white mb-6">
+            SOBRE A TERREMOTOS
+          </h2>
+          <div className="space-y-4 text-gray-300 text-sm md:text-base leading-relaxed">
+            <p>
+              A <strong className="text-[#FF6A00]">TERREMOTOS — Peças e Acessórios</strong> é referência
+              em moto peças no Litoral Norte da Bahia. Localizada em Porto de Sauipe, atendemos
+              Entre Rios, Subaúma e toda a região.
             </p>
-
-            <p className="text-gray-300 leading-relaxed mb-4">
-              Estoque completo de peças para as principais marcas:{
-                <strong className="text-white">
-                  Honda, Yamaha, Suzuki, Shineray
-                </strong>
-                e mais. Se a peça existe, a gente encontra.
-              }
+            <p>
+              Trabalhamos com todas as marcas: Honda, Yamaha, Suzuki, Shineray, Dafra, Kasinski
+              e compatíveis. Estoque completo de peças, acessórios, capacetes, óleos e muito mais.
             </p>
-
-            <p className="text-gray-300 leading-relaxed mb-8">
-              Agora com{
-                <strong className="text-[#FF6A00]">
-                  atendimento 24h pelo WhatsApp
-                </strong>
-                — peça seu orçamento a qualquer hora, de qualquer lugar.
-              }
+            <p>
+              Além da loja, temos <strong className="text-white">oficina própria</strong> com
+              revisão geral, troca de óleo, desempeno de jante, troca de aros e raios, regulagem
+              de motor, diagnóstico elétrico e manutenção completa.
             </p>
-
-            <div className="space-y-3">
-              <div className="flex items-center gap-3">
-                <span className="text-xl">📍</span>
-                <div>
-                  <p className="text-white font-semibold text-sm">Endereço</p>
-                  <a
-                    href={GOOGLE_MAPS_SEARCH}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-gray-400 text-sm hover:text-[#FF6A00] transition-colors">
-                    Porto de Sauipe, Entre Rios — BA
-                  </a>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-3">
-                <span className="text-xl">📱</span>
-                <div>
-                  <p className="text-white font-semibold text-sm">WhatsApp</p>
-                  <a
-                    href={WHATSAPP_LINK}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-gray-400 text-sm hover:text-[#FF6A00] transition-colors">
-                    (71) 9713-0121
-                  </a>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-3">
-                <span className="text-xl">📸</span>
-                <div>
-                  <p className="text-white font-semibold text-sm">Instagram</p>
-                  <a
-                    href={INSTAGRAM_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-gray-400 text-sm hover:text-[#FF6A00] transition-colors">
-                    @terremotosoficiall
-                  </a>
-                </div>
-              </div>
-            </div>
+            <p className="text-[#FF6A00] font-semibold">
+              ⭐ Nota 5,0 no Google — estoque completo e preço justo.
+            </p>
           </div>
 
-          <div className="rounded-xl overflow-hidden border border-gray-800 h-[400px]">
-            <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3212.06690979469!2d-37.8933678!3d-12.375906699999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x7171b44d4824031%3A0x1e407e885040103c!2sTerremotos%20moto%20pe%C3%A7as!5e1!3m2!1spt-BR!2sbr!4v1"
-              width="100%"
-              height="100%"
-              style={{ border: 0 }}
-              allowFullScreen
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              title="Localização Terremotos Moto Peças"
-            />
+          <div className="flex flex-wrap gap-3 mt-6">
+            <a
+              href={WHATSAPP_LINK}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition-colors"
+            >
+              📲 WhatsApp
+            </a>
+            <a
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 bg-[#1A1A1A] hover:bg-[#252525] border border-gray-700 text-gray-300 hover:text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition-colors"
+            >
+              📸 @terremotosoficiall
+            </a>
+          </div>
+        </div>
+
+        <div className="rounded-xl overflow-hidden border border-gray-800">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3889.!2d-38.!3d-12.!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTLCsDA!5e0!3m2!1spt-BR!2sbr!4v1"
+            width="100%"
+            height="350"
+            style={{ border: 0 }}
+            allowFullScreen
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            title="Localização Terremotos Peças"
+          />
+          <div className="bg-[#1A1A1A] p-4">
+            <a
+              href={GOOGLE_MAPS_SEARCH}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#FF6A00] hover:text-orange-400 text-sm font-medium transition-colors"
+            >
+              📍 Ver no Google Maps →
+            </a>
           </div>
         </div>
       </div>
