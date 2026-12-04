@@ -5,11 +5,10 @@ export const WHATSAPP_NUMBER = "5571997130121";
 
 export const INSTAGRAM_URL = "https://www.instagram.com/terremotosoficiall";
 
-export const GOOGLE_REVIEW_URL =
-  "https://search.google.com/local/writereview?placeid=ChIJPUNfHKf2HpURxxxxxxxx";
-// ☝️ PLACEHOLDER — substitua pelo Place ID real (instruções abaixo)
-
 export const GOOGLE_MAPS_SEARCH =
+  "https://www.google.com/maps/search/Terremotos+Pe%C3%A7as+Porto+de+Sauipe";
+
+export const GOOGLE_REVIEW_URL =
   "https://www.google.com/maps/search/Terremotos+Pe%C3%A7as+Porto+de+Sauipe";
 
 export const HORARIO = {

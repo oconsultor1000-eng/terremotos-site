@@ -1,4 +1,4 @@
-import { GOOGLE_MAPS_SEARCH, INSTAGRAM_URL, HORARIO } from "@/lib/constants";
+import { GOOGLE_MAPS_SEARCH, HORARIO } from "@/lib/constants";
 
 const badges = [
   {
@@ -45,13 +45,7 @@ export default function BarraConfianca() {
           );
 
           return b.link ? (
-            <a
-              key={i}
-              href={b.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:scale-[1.03] transition-transform"
-            >
+            <a key={i} href={b.link} target="_blank" rel="noopener noreferrer" className="hover:scale-[1.03] transition-transform">
               {content}
             </a>
           ) : (
