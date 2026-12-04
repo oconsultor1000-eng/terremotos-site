@@ -1,21 +1,9 @@
 import { GOOGLE_MAPS_SEARCH } from "@/lib/constants";
 
 const depoimentos = [
-  {
-    nome: "Cliente 1",
-    nota: 5,
-    texto: "Loja muito boa, tem de tudo! Preço justo e atendimento excelente. Recomendo demais.",
-  },
-  {
-    nome: "Cliente 2",
-    nota: 5,
-    texto: "Estoque completo, achei tudo que precisava pra minha CG. Voltarei com certeza!",
-  },
-  {
-    nome: "Cliente 3",
-    nota: 5,
-    texto: "Atendimento rápido e honesto. Melhor moto peças da região sem dúvida.",
-  },
+  { nome: "Cliente 1", nota: 5, texto: "Loja muito boa, tem de tudo! Preço justo e atendimento excelente. Recomendo demais!" },
+  { nome: "Cliente 2", nota: 5, texto: "Estoque completo, achei tudo que precisava pra minha CG. Voltarei com certeza!" },
+  { nome: "Cliente 3", nota: 5, texto: "Atendimento rápido e honesto. Melhor moto peças da região sem dúvida." },
 ];
 
 function Estrelas({ n }: { n: number }) {
@@ -33,26 +21,18 @@ export default function Depoimentos() {
     <section id="depoimentos" className="py-16 md:py-24 px-4 md:px-8 bg-[#111]">
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-10 md:mb-14">
-          <h2 className="font-[Oswald] text-2xl md:text-4xl font-bold text-white mb-3">
-            O QUE NOSSOS CLIENTES DIZEM
-          </h2>
-          <p className="text-gray-400 text-sm md:text-base">
-            Nota 5,0 no Google — avaliações reais de quem compra aqui
-          </p>
+          <h2 className="font-[Oswald] text-2xl md:text-4xl font-bold text-white mb-3">O QUE NOSSOS CLIENTES DIZEM</h2>
+          <p className="text-gray-400 text-sm md:text-base">Nota 5,0 no Google — avaliações reais de quem compra aqui</p>
         </div>
-
         <div className="grid md:grid-cols-3 gap-4 md:gap-6 mb-8 md:mb-10">
           {depoimentos.map((d, i) => (
             <div key={i} className="bg-[#1A1A1A] border border-gray-800 rounded-xl p-5 md:p-6 flex flex-col gap-3">
               <Estrelas n={d.nota} />
-              <p className="text-gray-300 text-sm md:text-base leading-relaxed flex-1">
-                &ldquo;{d.texto}&rdquo;
-              </p>
+              <p className="text-gray-300 text-sm md:text-base leading-relaxed flex-1">&ldquo;{d.texto}&rdquo;</p>
               <span className="text-gray-500 text-xs font-medium">— {d.nome}</span>
             </div>
           ))}
         </div>
-
         <div className="text-center">
           <a
             href={GOOGLE_MAPS_SEARCH}
@@ -66,9 +46,7 @@ export default function Depoimentos() {
               <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" />
               <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
             </svg>
-            <span className="text-gray-300 group-hover:text-white text-sm font-medium transition-colors">
-              Avalie a Terremotos no Google
-            </span>
+            <span className="text-gray-300 group-hover:text-white text-sm font-medium transition-colors">Avalie a Terremotos no Google</span>
             <span className="text-[#FF6A00] text-lg">→</span>
           </a>
         </div>
