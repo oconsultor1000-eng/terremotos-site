@@ -13,11 +13,8 @@ export default function Footer() {
                 <p className="text-[10px] text-[#FF6A00] tracking-widest uppercase">Peças e Acessórios</p>
               </div>
             </div>
-            <p className="text-gray-400 text-sm leading-relaxed">
-              Estoque completo de peças para Honda, Yamaha, Suzuki e mais. Nota 5,0 no Google.
-            </p>
+            <p className="text-gray-400 text-sm leading-relaxed">Estoque completo de peças para Honda, Yamaha, Suzuki e mais. Nota 5,0 no Google.</p>
           </div>
-
           <div>
             <h3 className="text-white font-semibold text-sm mb-4 uppercase tracking-wider">🕐 Horário</h3>
             <ul className="space-y-2 text-sm">
@@ -26,7 +23,6 @@ export default function Footer() {
               <li className="text-green-400 font-semibold">{HORARIO.whatsapp}</li>
             </ul>
           </div>
-
           <div>
             <h3 className="text-white font-semibold text-sm mb-4 uppercase tracking-wider">Navegação</h3>
             <ul className="space-y-2 text-sm">
@@ -37,34 +33,16 @@ export default function Footer() {
               <li><a href="#faq" className="text-gray-400 hover:text-[#FF6A00] transition-colors">Dúvidas</a></li>
             </ul>
           </div>
-
           <div>
             <h3 className="text-white font-semibold text-sm mb-4 uppercase tracking-wider">Contato</h3>
             <ul className="space-y-3 text-sm">
-              <li>
-                <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-green-400 hover:text-green-300 transition-colors font-medium">
-                  📲 (71) 9713-0121
-                </a>
-              </li>
-              <li>
-                <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-gray-400 hover:text-[#FF6A00] transition-colors">
-                  📸 @terremotosoficiall
-                </a>
-              </li>
-              <li>
-                <a href={GOOGLE_MAPS_SEARCH} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-gray-400 hover:text-[#FF6A00] transition-colors">
-                  📍 Porto de Sauipe, Entre Rios — BA
-                </a>
-              </li>
-              <li>
-                <a href={GOOGLE_MAPS_SEARCH} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-yellow-400 hover:text-yellow-300 transition-colors font-medium">
-                  ⭐ Avalie no Google
-                </a>
-              </li>
+              <li><a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-green-400 hover:text-green-300 transition-colors font-medium">📲 (71) 9713-0121</a></li>
+              <li><a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-gray-400 hover:text-[#FF6A00] transition-colors">📸 @terremotosoficiall</a></li>
+              <li><a href={GOOGLE_MAPS_SEARCH} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-gray-400 hover:text-[#FF6A00] transition-colors">📍 Porto de Sauipe, Entre Rios — BA</a></li>
+              <li><a href={GOOGLE_MAPS_SEARCH} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-yellow-400 hover:text-yellow-300 transition-colors font-medium">⭐ Avalie no Google</a></li>
             </ul>
           </div>
         </div>
-
         <div className="border-t border-gray-800 pt-6 text-center text-xs text-gray-600">
           © {new Date().getFullYear()} Terremotos — Peças e Acessórios. Todos os direitos reservados.
         </div>
