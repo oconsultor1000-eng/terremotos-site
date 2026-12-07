@@ -71,6 +71,10 @@ export default function Depoimentos() {
             </span>
             <span className="text-[#FF6A00] text-lg">→</span>
           </a>
+          <p className="text-gray-400 text-xs md:text-sm mt-3">
+            Abra o link, clique em <strong className="text-white">+Postar</strong> e depois em{" "}
+            <strong className="text-white">Classificar e Avaliar</strong>.
+          </p>
         </div>
       </div>
     </section>
