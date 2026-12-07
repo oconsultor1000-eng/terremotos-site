@@ -1,27 +1,10 @@
 import { GOOGLE_MAPS_SEARCH, HORARIO } from "@/lib/constants";
 
 const badges = [
-  {
-    icone: "⭐",
-    titulo: "Nota 5,0",
-    subtitulo: "no Google",
-    link: GOOGLE_MAPS_SEARCH,
-  },
-  {
-    icone: "📦",
-    titulo: "Estoque Completo",
-    subtitulo: "Todas as marcas",
-  },
-  {
-    icone: "🕐",
-    titulo: HORARIO.semana,
-    subtitulo: HORARIO.sabado,
-  },
-  {
-    icone: "📲",
-    titulo: "WhatsApp 24h",
-    subtitulo: "Resposta rápida",
-  },
+  { icone: "⭐", titulo: "Nota 5,0", subtitulo: "no Google", link: GOOGLE_MAPS_SEARCH },
+  { icone: "📦", titulo: "Estoque Completo", subtitulo: "Todas as marcas", link: "" },
+  { icone: "🕐", titulo: HORARIO.semana, subtitulo: HORARIO.sabado, link: "" },
+  { icone: "📲", titulo: "WhatsApp 24h", subtitulo: "Resposta rápida", link: "" },
 ];
 
 export default function BarraConfianca() {
@@ -35,12 +18,8 @@ export default function BarraConfianca() {
               className="bg-[#1A1A1A] border border-gray-800 hover:border-[#FF6A00]/30 rounded-xl p-4 md:p-5 flex flex-col items-center text-center gap-1.5 transition-all duration-300"
             >
               <span className="text-2xl md:text-3xl">{b.icone}</span>
-              <span className="text-white font-semibold text-sm md:text-base leading-tight">
-                {b.titulo}
-              </span>
-              <span className="text-gray-400 text-xs md:text-sm">
-                {b.subtitulo}
-              </span>
+              <span className="text-white font-semibold text-sm md:text-base leading-tight">{b.titulo}</span>
+              <span className="text-gray-400 text-xs md:text-sm">{b.subtitulo}</span>
             </div>
           );
 
